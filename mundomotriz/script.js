@@ -96,3 +96,44 @@ if (counterSection) {
   }, { threshold: 0.3 });
   counterObserver.observe(counterSection);
 }
+
+/* ===== MODAL DE AUTORES ===== */
+const autorCards = document.querySelectorAll('.autor-card');
+const modalOverlay = document.getElementById('autorModalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const closeModalBtn = document.getElementById('closeModal');
+
+if (autorCards.length > 0 && modalOverlay) {
+  autorCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const name = card.querySelector('h3').textContent;
+      const hiddenContent = card.querySelector('.autor-content-hidden').innerHTML;
+      
+      modalTitle.textContent = name;
+      modalBody.innerHTML = hiddenContent;
+      
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+    });
+  });
+
+  const closeModal = () => {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  closeModalBtn.addEventListener('click', closeModal);
+
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      closeModal();
+    }
+  });
+}
